@@ -78,6 +78,8 @@
     .archive-entry:last-child{border-bottom:none}
     .archive-year-row{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.2rem}
     .archive-year{font-family:var(--font-display);font-size:1.75rem;color:var(--green-deep);font-weight:700;line-height:1}
+    a.archive-year{text-decoration:none;transition:color .15s}
+    a.archive-year:hover{color:var(--green-mid)}
     .archive-current-badge{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--cream);background:var(--green-deep);padding:.15em .55em}
     .archive-theme{font-family:var(--font-serif);font-style:italic;font-size:.95rem;color:var(--text-main);margin-bottom:.5rem}
     .archive-meta{font-family:var(--font-sans);font-size:.75rem;color:var(--text-muted);line-height:1.7}
@@ -276,7 +278,7 @@
 
     <div class="archive-entry">
       <div class="archive-year-row">
-        <span class="archive-year">2026</span>
+        <a class="archive-year" href="2026.html">2026</a>
       </div>
       <p class="archive-theme">Year Two</p>
       <p class="archive-meta">
@@ -286,6 +288,22 @@
       </p>
       <div class="archive-links">
         <a class="archive-link" href="2026.html">&rarr; Foundation Day 2026</a>
+        <a class="archive-link" href="2026.html#state-of-the-society">&rarr; State of the Society, 2026</a>
+      </div>
+    </div>
+
+    <div class="archive-entry">
+      <div class="archive-year-row">
+        <a class="archive-year" href="2027.html">2027</a>
+        <span class="archive-current-badge" style="background:var(--text-muted);">Planned</span>
+      </div>
+      <p class="archive-theme">Year Three &mdash; Looking Ahead</p>
+      <p class="archive-meta">
+        Public convening, planned<br>
+        Mini-conference and panel, deferred from 2026
+      </p>
+      <div class="archive-links">
+        <a class="archive-link" href="2027.html">&rarr; Foundation Day 2027 (planned)</a>
       </div>
     </div>
 
