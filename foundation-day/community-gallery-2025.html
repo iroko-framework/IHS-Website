@@ -39,6 +39,8 @@
     .redirect-message p{font-family:var(--font-sans);font-size:.95rem;line-height:1.8;color:var(--text-muted);margin:0 auto 1rem}
     .countdown{font-family:var(--font-display);font-size:clamp(2.2rem,10vw,4rem);font-weight:700;color:var(--green-deep);line-height:1;margin:1.4rem 0 .45rem}
     .countdown-label{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+    .redirect-open-btn{display:inline-block;margin-top:1.5rem;font-family:var(--font-sans);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.6rem 1.25rem;border:2px solid var(--green-deep);color:var(--green-deep);text-decoration:none;border-radius:2px;transition:background .2s,color .2s}
+    .redirect-open-btn:hover{background:var(--green-deep);color:var(--cream)}
     .noscript-note{max-width:560px;margin:1.5rem auto 0;font-family:var(--font-sans);font-size:.86rem;line-height:1.7;color:var(--text-muted)}
     .noscript-note a{color:var(--green-deep)}
 
@@ -124,14 +126,17 @@
       <p class="redirect-eyebrow">Foundation Day &middot; 2025 Community Submissions</p>
       <h1 id="gallery-title">Community Gallery</h1>
       <p>
-        You are being sent to the IHS PhotoShelter gallery for the 2025 community submissions.
+        The IHS PhotoShelter gallery for the 2025 community submissions will open in a new tab.
       </p>
       <div class="countdown" id="countdown" aria-live="polite">8</div>
       <div class="countdown-label">seconds</div>
+      <p style="margin-top:1rem;">
+        <a class="redirect-open-btn" id="open-gallery" href="https://irokosociety.photoshelter.com/gallery/G0000emYJ_7Ralo8" target="_blank" rel="noopener noreferrer">Open the Gallery Now</a>
+      </p>
       <noscript>
         <p class="noscript-note">
           Automatic forwarding requires JavaScript.
-          <a href="https://irokosociety.photoshelter.com/gallery/G0000emYJ_7Ralo8">Open the gallery</a>.
+          <a href="https://irokosociety.photoshelter.com/gallery/G0000emYJ_7Ralo8" target="_blank" rel="noopener noreferrer">Open the gallery</a>.
         </p>
       </noscript>
     </section>
@@ -168,6 +173,7 @@
     var redirectDelaySeconds = 8;
     var remaining = redirectDelaySeconds;
     var countdown = document.getElementById('countdown');
+    var countdownLabel = document.querySelector('.countdown-label');
 
     function renderCountdown(){
       countdown.textContent = String(Math.max(remaining, 0));
@@ -179,7 +185,15 @@
       renderCountdown();
       if (remaining <= 0) {
         window.clearInterval(timer);
-        window.location.assign(galleryUrl);
+        var opened = window.open(galleryUrl, '_blank', 'noopener');
+        if (opened) {
+          countdown.textContent = '✓';
+          countdownLabel.textContent = 'Opened in a new tab';
+        } else {
+          // Pop-up blocked: fall back to the button already on the page.
+          countdown.textContent = '→';
+          countdownLabel.textContent = 'Use the button below';
+        }
       }
     }, 1000);
   })();
