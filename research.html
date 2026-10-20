@@ -110,6 +110,9 @@
     .abstract-body.open{display:block}
     .abstract-body p{font-family:var(--font-sans);font-size:.88rem;color:var(--text-muted);line-height:1.85;margin-bottom:.75rem}
     .abstract-body p:last-child{margin-bottom:0}
+    .publication-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0}
+    .publication-links a{font-family:var(--font-sans);font-size:.82rem;font-weight:600;color:var(--green-deep);padding:.5rem .75rem;border:1px solid var(--green-border);border-radius:2px;text-decoration:none}
+    .publication-links a:hover,.publication-links a:focus-visible{background:var(--cream-light);text-decoration:underline}
   </style>
   <meta name="google-site-verification" content="semOYyyXCxaqoE-n8S1iUVAGx-oHwlPyGKNok2WGGqA" />
   <!-- Google Analytics -->
@@ -182,7 +185,7 @@
 
   <!-- TAB BAR -->
   <div class="tab-bar" role="tablist">
-    <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="peer-reviewed">Peer-Reviewed &amp; Forthcoming</button>
+    <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="peer-reviewed">Publications &amp; Forthcoming</button>
     <button class="tab-btn"        role="tab" aria-selected="false" data-tab="working-papers">Working Papers</button>
     <button class="tab-btn"        role="tab" aria-selected="false" data-tab="presentations">Presentations</button>
   </div>
@@ -332,37 +335,52 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="iroko-white-paper">
       <div class="entry-meta">
-        <span class="entry-status status-pub">Published</span>
-        <span class="entry-venue">Zenodo · Publication &gt; Report · 2026</span>
+        <span class="entry-status status-pub">Published &middot; Second edition</span>
+        <span class="entry-venue">D&eacute;l&eacute; F&aacute;gb&egrave;m&iacute; Ọ̀. &middot; Iroko Historical Society &middot; Zenodo, 2026</span>
       </div>
-      <h3>The Iroko Framework: A Semantic Vocabulary System for Afro-Atlantic Sacred Knowledge Governance</h3>
+      <h3><a href="https://ontology.irokosociety.org/whitepaper/second-edition/">The Iroko Framework: Semantic Vocabularies for Governing Access to Afro-Atlantic Sacred Knowledge Systems</a></h3>
+      <div class="publication-links">
+        <a href="https://ontology.irokosociety.org/whitepaper/second-edition/" target="_blank" rel="noopener">Read online &middot; Second edition &#8599;</a>
+        <a href="https://doi.org/10.5281/zenodo.23506113" target="_blank" rel="noopener">PDF &amp; citation &middot; Zenodo &#8599;</a>
+      </div>
       <div class="entry-doi">
-        DOI (Vocabulary): <a href="https://doi.org/10.5281/zenodo.19157679" target="_blank" rel="noopener">10.5281/zenodo.19157679</a>
-        &nbsp;&middot;&nbsp;
-        DOI (White Paper): <a href="https://doi.org/10.5281/zenodo.18826673" target="_blank" rel="noopener">10.5281/zenodo.18826673</a>
+        Describes framework release v1.4.0 &middot; White paper: CC BY 4.0 &middot; Vocabulary: CC0 1.0<br>
+        Vocabulary DOI: <a href="https://doi.org/10.5281/zenodo.19157679" target="_blank" rel="noopener">10.5281/zenodo.19157679</a><br>
+        <a href="https://doi.org/10.5281/zenodo.18826673" target="_blank" rel="noopener">First edition (2026): 10.5281/zenodo.18826673</a>
       </div>
-      
       <div class="concept-tags">
-        <span class="concept-tag">Semantic Web</span>
-        <span class="concept-tag">Ontology</span>
-        <span class="concept-tag">Afro-Atlantic</span>
-        <span class="concept-tag">Data Sovereignty</span>
-        <span class="concept-tag">CC0</span>
+        <span class="concept-tag">Semantic Web</span><span class="concept-tag">Ontology</span>
+        <span class="concept-tag">Afro-Atlantic</span><span class="concept-tag">Data Sovereignty</span>
       </div>
       <button class="abstract-toggle" aria-expanded="false">Abstract</button>
       <div class="abstract-body">
-        <p>The Iroko Framework is a modular semantic vocabulary system built as the infrastructure for ethical description, governance, and access management of Afro-Atlantic sacred knowledge systems. Comprising sixteen modules, ninety-one classes, three hundred seventy-nine properties, sixty-nine concept schemes, and six hundred two concepts, the framework is organized across a Foundation layer, a Governance layer of five composable sovereignty modules, and a Domain layer of ten tradition-specific vocabularies. Six design principles distinguish it from existing metadata standards: field-level access control across six tiers, contested knowledge modeling through assertion reification, provenance tracking through oral transmission chains, sovereign agency for sacred agents and community governance bodies, postcustodial design as a structural default, and semantic interoperability with Darwin Core, SKOS, PROV-O, FOAF, schema.org, and OntoLex-Lemon.</p>
-        <p>The framework's central architectural decision separates vocabulary publication from data publication. The full vocabulary is public and available for institutional adoption. The data governed by that vocabulary at the Iroko Historical Society is held under API-governed access protocols calibrated to community authorization frameworks. Any institution can use the language; only authorized parties can access what has been said in it. Published at ontology.irokosociety.org under CC0..</p>
+        <p>The Iroko Framework is a modular semantic web vocabulary system for governing access to Afro-Atlantic sacred knowledge systems. Release v1.4.0 comprises sixteen modules and two alignment modules, with 101 classes, 413 properties, 76 concept schemes, and 655 concepts. It combines field-level access control across six tiers, contested knowledge modeling through assertion reification, provenance tracking, sovereign agency, postcustodial design, and semantic interoperability with established vocabularies and standards.</p>
+        <p>This second edition presents the framework as the shared semantic infrastructure of the Iroko Historical Society's digital archive, research library, and living museum. It examines the fifty-record Ew&eacute; pilot and the 20,279-record Hyatt Hoodoo corpus, specifies a reference architecture for server-side enforcement of field- and passage-level disclosure decisions, and sets out a proposed twelve-month pilot reviewing 321 Hyatt records. The paper distinguishes the published vocabulary from designed infrastructure and changes under consideration for v2.0.0. Appendices provide technical reference tables, synthetic RDF examples, an architecture diagram, and corrections to the first edition.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="entre-espiritu-publication">
+      <div class="entry-meta">
+        <span class="entry-status status-pub">Published in proceedings</span>
+        <span class="entry-venue">Ediciones Bachiller, Biblioteca Nacional de Cuba Jos&eacute; Mart&iacute; &middot; La Habana, 2026 &middot; Spanish</span>
+      </div>
+      <h3><a href="entre-espiritu-y-custodia.html">Entre esp&iacute;ritu y custodia: caminos &eacute;ticos para la digitalizaci&oacute;n de archivos sagrados afrocaribe&ntilde;os</a></h3>
+      <p class="entry-doi">In <em>IV Encuentro Internacional de Preservaci&oacute;n del Patrimonio Documental: Experiencias y desaf&iacute;os</em>, pp. 162&ndash;176. ISBN 978-959-7281-28-3.</p>
+      <div class="publication-links"><a href="entre-espiritu-y-custodia.html">Publication record &amp; citation</a></div>
+      <div class="concept-tags"><span class="concept-tag">Sacred Archives</span><span class="concept-tag">Community-led Digitization</span><span class="concept-tag">Cuba</span><span class="concept-tag">Proceedings</span></div>
+      <button class="abstract-toggle" aria-expanded="false">Abstract (English)</button>
+      <div class="abstract-body">
+        <p>This Spanish-language contribution develops an ethical and community-led approach to preserving Afro-Caribbean sacred archives, drawing on the early stages of work with the personal library of Babal&aacute;wo Irete Obara in Havana. It begins with spiritual protocol, cultural consent, and collective responsibility, asking who has the authority to decide what is digitized, who may access it, and under what conditions. The paper was presented in September 2025 and published in the 2026 proceedings.</p>
       </div>
     </div>
 
    
     
-     <!-- PLACEHOLDER — add additional peer-reviewed entries here -->
+     <!-- PLACEHOLDER: add additional publications here -->
     <p style="font-family:var(--font-sans);font-size:0.82rem;color:var(--text-muted);border-top:1px solid #ddd;padding-top:1.25rem;max-width:820px;">
-      Additional peer-reviewed work forthcoming. Entries will be added as submissions advance.
+      Additional publications forthcoming. Entries will be added as submissions advance.
     </p>
 
   </div>
@@ -676,17 +694,13 @@
     
     <div class="entry">
       <div class="entry-meta">
-        <span class="entry-status status-present">Published in Proceedings</span>
-        <span class="entry-venue">IV Encuentro Internacional de Preservaci&oacute;n del
-        Patrimonio Documental: Experiencias y desaf&iacute;os &middot; Ediciones Bachiller,
-        Biblioteca Nacional de Cuba Jos&eacute; Mart&iacute;<br>
-        Paper delivered September 2025 &middot; Volume presented 12 August 2026,
-        34 Feria Internacional del Libro de La Habana</span>
+        <span class="entry-status status-present">Presented</span>
+        <span class="entry-venue">IV Encuentro Internacional de Preservaci&oacute;n del Patrimonio Documental &middot; Biblioteca Nacional de Cuba Jos&eacute; Mart&iacute;, Havana &middot; September 2025</span>
       </div>
       <h3><a href="entre-espiritu-y-custodia.html">Entre Esp&iacute;ritu y Custodia:
       Caminos &Eacute;ticos para la Digitalizaci&oacute;n de Archivos Sagrados Afrocaribe&ntilde;os</a></h3>
       <p style="font-size:.8rem;color:var(--text-muted);margin:.25rem 0 .5rem">
-        Presented as <em>Entre el Esp&iacute;ritu y la Custodia</em>. See the record for title variants.</p>
+        Presented as <em>Entre el Esp&iacute;ritu y la Custodia</em>. Published in the 2026 proceedings; <a href="research.html#publications">see the publication entry</a>.</p>
       <div class="concept-tags">
         <span class="concept-tag">Archivos Sagrados</span>
         <span class="concept-tag">Od&ugrave; If&aacute;</span>
@@ -814,7 +828,8 @@
 
   // Hash-based tab navigation
   function activateTabFromHash() {
-    const hash = window.location.hash.replace('#', '');
+    const requested = window.location.hash.replace('#', '');
+    const hash = requested === 'publications' ? 'peer-reviewed' : requested;
     const validTabs = ['peer-reviewed', 'working-papers', 'presentations'];
     if (validTabs.includes(hash)) {
       const btn = document.querySelector('[data-tab="' + hash + '"]');
@@ -845,8 +860,8 @@
     <div>
       <h4>Framework</h4>
       <a href="https://ontology.irokosociety.org/" target="_blank" rel="noopener">Ontology &#8599;</a>
-      <a href="https://ontology.irokosociety.org/whitepaper" target="_blank" rel="noopener">White Paper &#8599;</a>
-      <a href="https://doi.org/10.5281/zenodo.18826673" target="_blank" rel="noopener">Zenodo DOI &#8599;</a>
+      <a href="https://ontology.irokosociety.org/whitepaper/second-edition/" target="_blank" rel="noopener">Read White Paper &#8599;</a>
+      <a href="https://doi.org/10.5281/zenodo.23506113" target="_blank" rel="noopener">PDF &amp; Citation &#8599;</a>
     </div>
   </div>
   <div class="footer-bottom">

@@ -226,8 +226,8 @@ New Orleans-founded · Afro-Atlantic archives and research · Est. 2024
 [Per Medjat ↗](https://medjat.irokosociety.org/)
 [First-Response Guide ↗](https://medjat.irokosociety.org/archives/first-response/)
 [Ontology ↗](https://ontology.irokosociety.org/)
-[White Paper ↗](https://ontology.irokosociety.org/whitepaper)
-[Zenodo DOI ↗](https://doi.org/10.5281/zenodo.18826673)
+[Read White Paper ↗](https://ontology.irokosociety.org/whitepaper/second-edition/)
+[PDF & citation ↗](https://doi.org/10.5281/zenodo.23506113)
 
 © 2024–2026 Iroko Historical Society · Ilé Aña Olofí, Inc. All rights reserved.
 
