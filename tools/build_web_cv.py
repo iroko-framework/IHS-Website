@@ -121,6 +121,19 @@ def parts(row):
     return year, title, venue, tidy(rest).replace("· Read the second edition online ", "")
 
 
+def note_paragraphs(node):
+    """The opening note as paragraphs: a <br> (or a run of them) starts a new one."""
+    paras, cur = [], []
+    for kid in node.kids:
+        if isinstance(kid, Node) and kid.tag == "br":
+            paras.append(cur)
+            cur = []
+        else:
+            cur.append(kid)
+    paras.append(cur)
+    return [p for p in (tidy("".join(text(k) for k in chunk)) for chunk in paras) if p]
+
+
 def build_markdown():
     tree = Tree()
     tree.feed((REPO / "cv.html").read_text(encoding="utf-8"))
@@ -136,7 +149,7 @@ def build_markdown():
             contact = re.sub(r"\s*·\s*", " • ", contact)
             out += ["# " + NAME, contact, "", "**%s**" % tidy(text(find(kid, "cv-title")))]
         elif "cv-note" in cls:
-            out.append(tidy(text(kid)))
+            out.append("\n\n".join(note_paragraphs(kid)))
         elif kid.tag == "h2":
             section = tidy(text(kid))
             out += ["", "## " + section.upper()]
@@ -262,11 +275,36 @@ def write_docx(path, files):
             z.writestr(name, data)
 
 
+def headline_break(doc):
+    """The title line under the rule: the initiatory titles start on a second line, and the
+    paragraph is set at 1.15 line spacing."""
+    run = re.search(r'(<w:r>(?:<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)?)(<w:t[^>]*>)'
+                    r'((?:(?!</w:t>).)*?Iroko Historical Society) · (Babalawo(?:(?!</w:t>).)*)</w:t></w:r>', doc)
+    if not run:
+        raise SystemExit("build_web_cv: title line before 'Babalawo' not found")
+    head, t, first, rest = run.groups()
+    doc = doc.replace(run.group(0), "%s%s%s</w:t></w:r>%s<w:br/>%s%s</w:t></w:r>"
+                      % (head, t, first, head, t, rest))
+    start = [m.start() for m in re.finditer(r"<w:p[ >]", doc[:run.start()])][-1]
+    para = doc[start:doc.index("</w:p>", run.start())]
+    line = 'w:line="276" w:lineRule="auto"'
+    spacing = re.search(r"<w:spacing\b([^>]*?)/>", para.split("</w:pPr>")[0])
+    if spacing:
+        attrs = re.sub(r'\s*w:(line|lineRule)="[^"]*"', "", spacing.group(1))
+        fixed = para.replace(spacing.group(0), "<w:spacing%s %s/>" % (attrs, line), 1)
+    elif "<w:pPr>" in para:
+        fixed = para.replace("<w:pPr>", "<w:pPr><w:spacing %s/>" % line, 1)
+    else:
+        fixed = re.sub(r"^(<w:p[^>]*>)", r"\1<w:pPr><w:spacing %s/></w:pPr>" % line, para)
+    return doc[:start] + fixed + doc[start + len(para):]
+
+
 def web_layout(path):
-    """Changes the resume template does not make: ORCID on its own row with space above the
-    crimson line, and the 'Selected CV' line moved from the body into every page's footer."""
+    """Changes the resume template does not make: the initiatory titles on their own line,
+    ORCID on its own row with space above the crimson line, and the 'Selected CV' line moved
+    from the body into every page's footer."""
     files = read_docx(path)
-    doc = files["word/document.xml"].decode("utf-8")
+    doc = headline_break(files["word/document.xml"].decode("utf-8"))
 
     run = re.search(r'<w:r><w:rPr>((?:(?!</w:rPr>).)*)</w:rPr><w:t xml:space="preserve">'
                     r'((?:(?!</w:t>).)*?) • (ORCID [^<]*)</w:t></w:r>', doc)
