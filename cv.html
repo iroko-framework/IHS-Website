@@ -21,6 +21,7 @@
   <meta name="twitter:image"       content="https://irokosociety.org/assets/og-cv.png">
   <meta name="twitter:image:alt"   content="Curriculum Vitae - Iroko Historical Society social preview">
   <link rel="stylesheet" href="style.css?v=20261207">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@700&display=swap">
   <link rel="icon" href="assets/ihs-favicon.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/ihs-touch-icon.png">
   <style>
@@ -50,6 +51,8 @@
     a.ext::after{content:' ↗';font-size:.75em;opacity:.6}
     /* CV-specific */
     .cv-name{font-family:var(--font-display);font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--green-deep);margin-bottom:.2rem;line-height:1.15}
+    /* Cinzel has no O with underdot; this face keeps the grave centred over the dot */
+    .cv-name .o-dot{font-family:'Noto Serif Display',var(--font-serif);font-size:.99em}
     .cv-title{font-family:var(--font-sans);font-size:.88rem;color:var(--text-muted);letter-spacing:.04em;margin-bottom:.15rem}
     .cv-contact{font-family:var(--font-sans);font-size:.82rem;color:var(--text-muted);margin-bottom:0}
     .cv-contact a{color:var(--green-mid)}
@@ -71,8 +74,8 @@
     /* download bar */
     .cv-download-bar{background:var(--cream-light);border:1px solid var(--cream-dark);border-radius:3px;padding:.75rem 1.25rem;margin-bottom:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
     .cv-download-bar p{font-family:var(--font-sans);font-size:.82rem;color:var(--text-muted);margin:0}
-    .cv-download-btn{font-family:var(--font-sans);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--green-deep);color:var(--cream);border:none;padding:.45rem 1.1rem;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block}
-    .cv-download-btn:hover{background:var(--green-mid);color:var(--cream)}
+    .page-content .cv-download-btn{font-family:var(--font-sans);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--green-deep);color:var(--cream);border:none;padding:.45rem 1.1rem;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block}
+    .page-content .cv-download-btn:hover{background:var(--green-mid);color:var(--cream)}
     /* footer */
     .site-footer{background:var(--green-deep);color:rgba(237,234,208,.7);padding:2rem 1.5rem;border-top:3px solid var(--green-border)}
     @media(max-width:768px){
@@ -151,7 +154,7 @@
 
   <div class="cv-header">
     <p class="section-lead" style="margin-bottom:.4rem;">Curriculum Vitae &middot; Selected</p>
-    <h1 class="cv-name">Délé Fágbèmí Ọ̀.</h1>
+    <h1 class="cv-name">Délé Fágbèmí <span class="o-dot">Ọ̀</span>.</h1>
     <p class="cv-title">Founder &amp; Executive Director, Iroko Historical Society &middot; Babalawo &middot; Olofista &middot; Oniroko</p>
     <p class="cv-contact">
       <a href="https://irokosociety.org">irokosociety.org</a>
@@ -168,11 +171,12 @@
     This is a selected scholarly and practitioner CV. It reflects academic credentials,
     initiatory standing, publications, presentations, fieldwork, and institutional roles
     relevant to the work of the Iroko Historical Society.
-    <!-- Uncomment when PDF is ready:
-    A full CV is available upon request.
-    <a href="assets/Fagbemi-CV-selected.pdf" class="ext">Download PDF version</a>
-    -->
   </p>
+
+  <div class="cv-download-bar">
+    <p>A full CV is available upon request.</p>
+    <a class="cv-download-btn" href="assets/Fagbemi-CV-selected.pdf" download>Download PDF</a>
+  </div>
 
   <!-- ── EDUCATION ─────────────────────────────────────────────────────────── -->
   <h2>Education</h2>
@@ -180,7 +184,7 @@
   <div class="cv-row">
     <span class="cv-year">2024 &ndash;<br>2030</span>
     <div class="cv-item">
-      <strong>Master of Library &amp; Information Science</strong>
+      <strong>Master of Library &amp; Information Studies</strong>
       <span class="cv-venue">University of Alabama &middot; Archival Science and Data Analytics concentration &middot; Expected Fall 2030</span>
     </div>
   </div>
