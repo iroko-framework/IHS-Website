@@ -20,7 +20,7 @@
   <meta name="twitter:image"       content="https://irokosociety.org/assets/og-home.png">
   <meta name="twitter:image:alt"   content="Iroko Historical Society - Iroko Historical Society social preview">
   <meta name="description" content="A postcustodial cultural heritage complex comprising a digital archive, research library, and living museum dedicated to Afro-Atlantic sacred knowledge systems.">
-  <link rel="stylesheet" href="style.css?v=20261011">
+  <link rel="stylesheet" href="style.css?v=20261207">
   <link rel="icon" href="assets/ihs-favicon.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/ihs-touch-icon.png">
   <style>
@@ -70,6 +70,88 @@
       .nav-dropdown.open .dropdown-menu{display:block}
     }
   </style>
+  <style>
+    /* ---- homepage layout; the style block above is the shared nav styling ---- */
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    main a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+    [id]{scroll-margin-top:80px}
+
+    .hero{padding:1.25rem 2rem 1.5rem}
+    .hero img.logo{margin-bottom:.75rem}
+    .hero .subtitle{margin-bottom:.6rem}
+    .hero p.lead{margin-bottom:0}
+    /* og-home-animated.gif is a 1200x630 card. It is cropped to the names, and its own tree is clipped
+       away so ihs-tree.png can sit centered on the two lines of the wordmark.
+       lighten hides the GIF's flat green so the hero gradient shows through */
+    .masthead{position:relative;display:block;width:min(100%,680px);aspect-ratio:920/275;margin:0 auto .6rem;overflow:hidden;mix-blend-mode:lighten}
+    .masthead img,.masthead canvas{display:block;width:130.43%;height:auto;margin:-15.22% 0 0 -15.22%;clip-path:inset(0 0 0 34%)}
+    .masthead img.masthead-tree{position:absolute;left:.87%;top:2.18%;width:25.54%;margin:0;clip-path:none}
+    .masthead [hidden]{display:none}
+
+    .section.doors-wrap{padding-top:1.25rem;padding-bottom:3rem}
+    .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .door{display:flex;flex-direction:column;padding:1.5rem}
+    .door:hover,.route:hover{transform:none;box-shadow:none}
+    .door:nth-child(2){border-top-color:var(--gold-light)}
+    .door:nth-child(3){border-top-color:var(--green-light)}
+    .door h2{font-family:var(--font-display);font-size:1.3rem;color:var(--green-deep);margin-bottom:.5rem}
+    .link-list{list-style:none;margin:1rem 0 1.25rem}
+    .link-list li{border-top:1px solid var(--cream-dark)}
+    .link-list a{display:block;padding:.5rem 0;text-decoration:none;font-family:var(--font-sans);line-height:1.4}
+    .link-list a strong{font-size:.9rem;font-weight:600;color:var(--green-mid)}
+    .link-list a span{display:block;font-size:.76rem;color:var(--text-muted)}
+    .link-list a.ext::after{content:none}
+    .link-list a.ext strong::after{content:' ↗';font-size:.75em;opacity:.6}
+    .link-list a:hover strong{text-decoration:underline;color:var(--green-deep)}
+    .door .btn{text-align:center;margin-top:.9rem}
+    .door .link-list{margin-bottom:0}
+    /* the three cards share one set of rows, so buttons and divider lines align.
+       9 rows = tag, title, text, button, then 5 links; change both spans if a card gains a link */
+    @media(min-width:901px){
+      .doors{row-gap:0}
+      .door{display:grid;grid-row:span 9;grid-template-rows:subgrid;row-gap:0}
+      .door .link-list{display:grid;grid-row:span 5;grid-template-rows:subgrid}
+    }
+
+    .section.alt-bg{padding:0}
+    .routes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:1.75rem}
+    .route h3{font-size:1.02rem}
+    .route .link-list{margin-bottom:0}
+
+    .prose{font-family:var(--font-sans);font-size:.95rem;color:var(--text-muted);max-width:760px;line-height:1.8;margin-top:1.25rem}
+    .tier-strip{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:1.5rem 0}
+    .tier-strip li{background:var(--white);border:1px solid var(--cream-dark);border-top:4px solid var(--green-deep);padding:.85rem .6rem;text-align:center;font-family:var(--font-sans);font-size:.8rem;font-weight:600;line-height:1.35;color:var(--green-deep)}
+    .tier-strip b{display:block;font-family:var(--font-display);font-size:1.2rem;margin-bottom:.25rem}
+
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+    .pillars div{border-top:3px solid var(--green-light);padding-top:.85rem}
+    .pillars h3{font-family:var(--font-display);font-size:1.05rem;color:var(--green-deep);margin-bottom:.4rem}
+    .pillars p{font-family:var(--font-sans);font-size:.86rem;color:var(--text-muted);line-height:1.7}
+    .card .more{display:inline-block;margin-top:1rem;font-family:var(--font-sans);font-size:.82rem;font-weight:600;color:var(--green-mid)}
+
+    .band{background:var(--green-deep);color:var(--cream);text-align:center;padding:3rem 1.25rem;border-top:4px solid var(--green-border)}
+    .band h2{font-family:var(--font-display);font-size:1.5rem;margin-bottom:.6rem}
+    .band p{font-family:var(--font-sans);font-size:.92rem;color:rgba(237,234,208,.82);max-width:640px;margin:0 auto}
+    .band .actions{justify-content:center}
+    .band .btn{color:var(--cream);border:2px solid rgba(237,234,208,.6)}
+    .band .btn-solid{background:var(--cream);color:var(--green-deep);border-color:var(--cream)}
+    .band p.mail{margin-top:1.25rem}
+    .band .mail a{color:var(--cream)}
+
+    @media(max-width:900px){
+      .doors,.pillars{grid-template-columns:1fr}
+      .tier-strip{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:768px){
+      .routes{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){
+      .tier-strip{grid-template-columns:repeat(2,1fr)}
+      .actions .btn{width:100%;text-align:center}
+      .hero{padding:1.5rem 1rem 3.75rem}
+    }
+  </style>
   <meta name="google-site-verification" content="semOYyyXCxaqoE-n8S1iUVAGx-oHwlPyGKNok2WGGqA" />
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SZP3KZWLS4"></script>
@@ -81,7 +163,8 @@
   </script>
 </head>
 <body>
-<div class="top-bar">Iroko Historical Society &middot; Postcustodial Digital Archives for Afro-Atlantic Cultural Materials</div>
+<div class="top-bar"><span>Iroko Historical Society &middot; Postcustodial Digital Archives for Afro-Atlantic Cultural Materials</span>
+  <a href="https://medjat.irokosociety.org/" class="ext" target="_blank" rel="noopener">Per Medjat</a><a href="https://ontology.irokosociety.org/" class="ext" target="_blank" rel="noopener">Iroko Framework</a></div>
 <nav>
   <a href="index.html" class="brand">
     <img src="assets/ihs-tree.png" alt="">
@@ -130,140 +213,160 @@
   </ul>
 </nav>
 
-<!-- HERO -->
+<main>
+<!-- HERO: full logo and the animated masthead -->
 <section class="hero">
-  <img src="assets/IHS-Logo.jpg" alt="Iroko Historical Society" class="logo">
-  <div class="wm-lockup">
-    <img src="assets/ihs-tree.png" alt="" class="wm-tree" width="359" height="351">
-    <h1 class="wordmark">
-      <span class="wm-sr">Iroko Historical Society</span>
-      <span class="wm-names" aria-hidden="true">
-        <!-- Rotation order. Iroko (is-anchor) is listed once; the script brings it back
-             before every group of three names. Keep the last line as the name seen
-             just before the loop returns to the first Iroko. data-trad is the
-             tradition label shown under "Historical Society". -->
-        <span class="wm-n is-anchor" lang="yo" data-trad="Lucumí · Candomblé · Yoruba">Iroko</span>
-        <span class="wm-n" lang="ht" data-trad="Fon · Arará · Haitian Vodou">Loko</span>
-        <span class="wm-n" lang="pt" data-trad="Candomblé">Gameleira</span>
-        <span class="wm-n" data-trad="Palo Monte">Nkunia Nsambi</span>
-        <span class="wm-n" lang="yo" data-trad="Yoruba">Àràbà</span>
-        <span class="wm-n" lang="ht" data-trad="Haitian Vodou">Mapou</span>
-        <span class="wm-n" lang="es" data-trad="Afro-Cuban traditions">La Ceiba</span>
-        <span class="wm-n" lang="yua" data-trad="Maya">Yaxché</span>
-        <span class="wm-n" data-trad="Abakuá">Ukano Bekonsí</span>
-        <span class="wm-n" data-trad="Lucumí">Aragbá</span>
-      </span>
-      <span class="wm-tail" aria-hidden="true">Historical Society</span>
-    </h1>
-    <a class="wm-trad" href="iroko-spirituality.html" aria-label="Iroko across the Atlantic world: the names and their traditions"></a>
-  </div>
-  <button type="button" class="wm-toggle" aria-pressed="false" aria-label="Pause name rotation" hidden></button>
+  <img src="assets/IHS-Logo.jpg" alt="" class="logo">
+  <h1 class="sr-only">Iroko Historical Society</h1>
+  <a class="masthead" href="iroko-spirituality.html" aria-label="Iroko across the Atlantic world: the names and their traditions">
+    <img class="masthead-tree" src="assets/ihs-tree.png" alt="" width="359" height="351">
+    <img id="masthead-gif"src="assets/og-home-animated.gif" width="1200" height="630" alt="">
+    <canvas id="masthead-still" width="1200" height="630" hidden></canvas>
+  </a>
+  <button type="button" class="wm-toggle" aria-pressed="false" aria-label="Pause name rotation"></button>
   <p class="subtitle">Est. 2024 · Archives · Research Library · Living Museum</p>
   <p class="lead">
     A postcustodial cultural heritage complex built to serve Afro-Atlantic sacred communities as governing authorities over their own knowledge, not as subjects of institutional description.
   </p>
-  <div class="badges">
-    <span class="badge">Digital Archive</span>
-    <span class="badge">Research Library</span>
-    <span class="badge">Living Museum</span>
-    <span class="badge">New Orleans-founded &middot; Afro-Atlantic archives and research</span>
+</section>
+
+<!-- THREE DOORS: every major destination visible without opening a menu -->
+<section class="section doors-wrap" id="start" aria-labelledby="start-title">
+  <h2 class="sr-only" id="start-title">Start here</h2>
+  <div class="doors">
+    <article class="card door">
+      <p class="card-tag">The Collections</p>
+      <h2>Per Medjat</h2>
+      <p>The governed house of records. Governed material is signaled, not silently erased.</p>
+      <a class="btn btn-green ext" href="https://medjat.irokosociety.org/" target="_blank" rel="noopener">Open Per Medjat</a>
+      <ul class="link-list">
+          <li><a href="https://medjat.irokosociety.org/archives/" class="ext" target="_blank" rel="noopener"><strong>Medjat Archives</strong><span>Primary source and field collections, six access tiers</span></a></li>
+          <li><a href="https://medjat.irokosociety.org/library/" class="ext" target="_blank" rel="noopener"><strong>Medjat Library</strong><span>650+ catalog records of published and reference works</span></a></li>
+          <li><a href="https://medjat.irokosociety.org/ewe/" class="ext" target="_blank" rel="noopener"><strong>Ewé Sacred Plant Database</strong><span>50 pilot records, field-level access</span></a></li>
+          <li><a href="https://medjat.irokosociety.org/lexicon/" class="ext" target="_blank" rel="noopener"><strong>Medjat Lexicon</strong><span>78,000+ entries from twelve sources, 1852 to today</span></a></li>
+          <li><a href="https://medjat.irokosociety.org/research-portals/" class="ext" target="_blank" rel="noopener"><strong>Research Portals</strong><span>External archives and guides, not IHS holdings</span></a></li>
+        </ul>
+    </article>
+    <article class="card door">
+      <p class="card-tag">The Vocabulary</p>
+      <h2>Iroko Framework</h2>
+      <p>Records who may know what, under what conditions, and on whose authority. The vocabulary is CC0; community records are not.</p>
+      <a class="btn btn-green ext" href="https://ontology.irokosociety.org/" target="_blank" rel="noopener">Open the Framework</a>
+      <ul class="link-list">
+          <li><a href="https://ontology.irokosociety.org/vocab/" class="ext" target="_blank" rel="noopener"><strong>Browse the vocabularies</strong><span>Core, governance and domain modules</span></a></li>
+          <li><a href="https://ontology.irokosociety.org/vocab/iroko-termlist.html" class="ext" target="_blank" rel="noopener"><strong>Full term index</strong><span>Every class, property and concept</span></a></li>
+          <li><a href="https://ontology.irokosociety.org/docs/" class="ext" target="_blank" rel="noopener"><strong>Documentation</strong><span>For archives and implementers</span></a></li>
+          <li><a href="https://ontology.irokosociety.org/whitepaper/second-edition/" class="ext" target="_blank" rel="noopener"><strong>White Paper</strong><span>Second edition</span></a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.23506113" class="ext" target="_blank" rel="noopener"><strong>PDF and citation</strong><span>Zenodo DOI</span></a></li>
+        </ul>
+    </article>
+    <article class="card door">
+      <p class="card-tag">The Scholarship</p>
+      <h2>Research</h2>
+      <p>Scholarship grounded in community practice, from journal work to essays for the people who hold collections.</p>
+      <a class="btn btn-green" href="research.html">All research</a>
+      <ul class="link-list">
+          <li><a href="research.html#peer-reviewed"><strong>Publications</strong><span>Published and forthcoming</span></a></li>
+          <li><a href="research.html#working-papers"><strong>Working papers</strong><span>Research in progress</span></a></li>
+          <li><a href="research.html#presentations"><strong>Presentations</strong><span>SAA, KOSANBA, Biblioteca Nacional de Cuba</span></a></li>
+          <li><a href="iroko-commentaries.html"><strong>Iroko Commentaries</strong><span>Essays, and how to propose one</span></a></li>
+          <li><a href="visual-ethnography.html"><strong>Visual Ethnography</strong><span>Documentary photography from fieldwork</span></a></li>
+        </ul>
+    </article>
   </div>
 </section>
 
-<!-- METRICS -->
-<div class="metrics">
-  <div class="metric"><span class="num">20+</span><span class="label">Years of Fieldwork</span></div>
-  <div class="metric"><span class="num">50</span><span class="label">Records Live</span></div>
-  <div class="metric"><span class="num">69+</span><span class="label">Library Items</span></div>
-  <div class="metric"><span class="num">6</span><span class="label">Access Tiers</span></div>
-  <div class="metric"><span class="num">16</span><span class="label">Framework Modules</span></div>
-  <div class="metric"><span class="num">650</span><span class="label">Governed Concepts</span></div>
-</div>
-
-<!-- MISSION -->
-<section class="section">
-  <p class="section-lead">Who We Are</p>
-  <h2 class="section-title">The Institution</h2>
-  <blockquote class="mission">
-    The Iroko Historical Society is dedicated to preserving and celebrating Afro-Atlantic heritage by safeguarding writings, texts, images, libretas, and music contributed by practitioners, elders, and scholars. We strive to provide access to this rich repository for advanced scholars and initiated practitioners, honoring the sacred and cultural significance of these materials through ethical, community-governed stewardship.
-    <cite>— Mission Statement</cite>
-  </blockquote>
-  <p style="font-family: var(--font-sans); font-size: 0.95rem; color: var(--text-muted); max-width: 760px; line-height: 1.8; margin-top: 1.5rem;">
-    The Society operates across three interconnected institutional components under a unified governance logic designed by practitioners with the standing to design it. No institution of this kind has previously existed because none has attempted to hold all three registers — archival, scholarly, and living — under community-sovereign authority.
-  </p>
-  <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-    <a href="about.html" class="btn btn-green">About the Society</a>
-    <a href="mission.html" class="btn btn-outline">Mission &amp; Stewardship</a>
-  </div>
-</section>
-
-<!-- THREE PILLARS -->
-<div class="alt-bg section">
+<!-- ROUTES BY VISITOR -->
+<div class="alt-bg section" id="routes">
   <div class="inner">
-    <p class="section-lead">Institutional Structure</p>
-    <h2 class="section-title">Three Components, One Governance Logic</h2>
-    <div class="cards">
-      <div class="card">
-        <p class="card-tag">Digital Archive</p>
-        <h3>The Archive</h3>
-        <p>Governs restricted sacred materials under a six-tier access system calibrated to community authorization protocols. Field-level access control allows a single record to be simultaneously public at one property and elder-restricted at another.</p>
-        <div style="margin-top:1.25rem;"><a href="collections.html" class="btn btn-outline" style="font-size:0.72rem;">View Collections</a></div>
+    <p class="section-lead">Find your path</p>
+    <h2 class="section-title">What brings you here?</h2>
+    <div class="routes">
+      <div class="card route">
+        <h3>I want to consult materials</h3>
+        <p>Read the access tiers, then send a request with your affiliation or community standing and your purpose.</p>
+        <ul class="link-list">
+          <li><a href="access-policy.html"><strong>Access &amp; Use Policy</strong></a></li>
+          <li><a href="contact.html"><strong>Submit a research request</strong></a></li>
+        </ul>
       </div>
-      <div class="card">
-        <p class="card-tag">Research Library</p>
-        <h3>The Library</h3>
-        <p>Provides structured scholarly access to Afro-Atlantic sacred knowledge systems across traditions, geographies, and historical periods. Contested knowledge modeling documents lineage disputes and variant traditions without forcing resolution.</p>
-        <div style="margin-top:1.25rem;"><a href="access-policy.html" class="btn btn-outline" style="font-size:0.72rem;">Access Policy</a></div>
+      <div class="card route">
+        <h3>My tradition's materials are held or referenced here</h3>
+        <p>Your authority over those materials is not diminished by their presence in this archive.</p>
+        <ul class="link-list">
+          <li><a href="our-stance.html"><strong>Our Stance</strong></a></li>
+          <li><a href="contact-form.html"><strong>Write to the Society</strong></a></li>
+        </ul>
       </div>
-      <div class="card">
-        <p class="card-tag">Living Museum</p>
-        <h3>The Museum</h3>
-        <p>Holds the living reality of active sacred traditions at the center of its institutional identity — as operational fact rather than curatorial stance. The community is not the subject of the institution; the institution is infrastructure for the community.</p>
-        <div style="margin-top:1.25rem;"><a href="mission.html" class="btn btn-outline" style="font-size:0.72rem;">Our Mission</a></div>
+      <div class="card route">
+        <h3>I hold papers, libretas, photographs or recordings</h3>
+        <p>Read the first-response guide before anything is divided, reorganized, scanned or transferred.</p>
+        <ul class="link-list">
+          <li><a href="https://medjat.irokosociety.org/archives/first-response/" class="ext" target="_blank" rel="noopener"><strong>Before Anything Is Moved</strong></a></li>
+          <li><a href="https://medjat.irokosociety.org/entrusting/" class="ext" target="_blank" rel="noopener"><strong>Entrusting the Work</strong></a></li>
+          <li><a href="before-the-boxes-disappear.html"><strong>Essay: Before the Boxes Disappear</strong></a></li>
+        </ul>
+      </div>
+      <div class="card route">
+        <h3>I describe or steward a collection</h3>
+        <p>Adopt the vocabulary with access policies calibrated to your institution's role.</p>
+        <ul class="link-list">
+          <li><a href="https://ontology.irokosociety.org/docs/" class="ext" target="_blank" rel="noopener"><strong>Framework documentation</strong></a></li>
+          <li><a href="https://ontology.irokosociety.org/whitepaper/second-edition/" class="ext" target="_blank" rel="noopener"><strong>White Paper, second edition</strong></a></li>
+        </ul>
       </div>
     </div>
   </div>
 </div>
 
-<!-- PER MEDJAT -->
-<section class="section">
-  <p class="section-lead">Governed Collections Interface</p>
-  <h2 class="section-title">Per Medjat</h2>
-  <p style="font-family: var(--font-sans); font-size: 0.95rem; color: var(--text-muted); max-width: 760px; line-height: 1.8; margin-bottom: 2rem;">
-    The Society's holdings are accessible through <a href="https://medjat.irokosociety.org" target="_blank" style="color: var(--green-mid);" rel="noopener">Per Medjat</a> &mdash; the governed public interface at medjat.irokosociety.org. Records are presented with explicit stewardship boundaries; governed material is signaled, not silently erased. All collections operate under the Iroko Framework, a sixteen-module semantic vocabulary published CC0 at <a href="https://ontology.irokosociety.org/" target="_blank" style="color: var(--green-mid);" rel="noopener">ontology.irokosociety.org</a>, introducing field-level access control and community-sovereign governance at machine scale.
-  </p>
+<!-- ACCESS: wording drawn from our-stance.html and access-policy.html -->
+<section class="section" id="access">
+  <p class="section-lead">Governance</p>
+  <h2 class="section-title">Community Authority</h2>
+  <p class="prose">The communities whose knowledge we hold in trust are not advisory to this institution. They are its authority.</p>
+  <blockquote class="mission">Sacred knowledge does not become secular property by passing through an archive. The institutional form changes. The sovereignty does not.</blockquote>
+  <p class="prose">Six access tiers apply field by field, so a single record can be public at one property and elder-restricted at another.</p>
+  <ol class="tier-strip">
+    <li><b>1</b>Public</li>
+    <li><b>2</b>Registered Scholar</li>
+    <li><b>3</b>Community Member</li>
+    <li><b>4</b>Initiated Practitioner</li>
+    <li><b>5</b>Elder / Lineage Authority</li>
+    <li><b>6</b>Sacred / Restricted</li>
+  </ol>
+  <div class="actions">
+    <a class="btn btn-green" href="access-policy.html">Access &amp; Use Policy</a>
+    <a class="btn btn-outline" href="our-stance.html">Our Stance</a>
+  </div>
+</section>
+
+<!-- INSTITUTION -->
+<div class="alt-bg section" id="institution">
+  <div class="inner">
+    <p class="section-lead">Who We Are</p>
+    <h2 class="section-title">The Institution</h2>
+    <blockquote class="mission">
+      The Iroko Historical Society is dedicated to preserving and celebrating Afro-Atlantic heritage by safeguarding writings, texts, images, libretas, and music contributed by practitioners, elders, and scholars. We strive to provide access to this rich repository for advanced scholars and initiated practitioners, honoring the sacred and cultural significance of these materials through ethical, community-governed stewardship.
+      <cite>Mission Statement</cite>
+    </blockquote>
+    <div class="pillars">
+      <div><h3>The Archive</h3><p>Governs restricted sacred materials under a six-tier access system calibrated to community authorization protocols.</p></div>
+      <div><h3>The Library</h3><p>Provides structured scholarly access to Afro-Atlantic sacred knowledge systems across traditions, geographies, and historical periods.</p></div>
+      <div><h3>The Living Museum</h3><p>Holds the living reality of active sacred traditions at the center. The community is not the subject of the institution; the institution is infrastructure for the community.</p></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-green" href="about.html">About the Society</a>
+      <a class="btn btn-outline" href="mission.html">Mission &amp; Stewardship</a>
+      <a class="btn btn-outline" href="collections.html">Our Holdings</a>
+    </div>
+  </div>
+</div>
+
+<!-- FIELDWORK: live cards, including the non-commercial statement -->
+<section class="section" id="fieldwork">
+  <p class="section-lead">Fieldwork &amp; Scholarship</p>
+  <h2 class="section-title">Grounded in Community Practice</h2>
   <div class="cards">
-    <div class="card">
-      <p class="card-tag">Ethnobotanical Database &nbsp;<span style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;background:var(--green-light);color:var(--green-deep);padding:.1em .5em;border-radius:2px;">Live</span></p>
-      <h3>Ewé Sacred Plant Database</h3>
-      <p>50-record structured corpus integrating botanical, linguistic, and ritual description from Pierre Fatumbi Verger and Dalia Quiros-Moran. Field-level access governance via the Iroko Framework Ewé Module. Full corpus of 750+ records in development.</p>
-      <div style="margin-top:1.25rem;"><a href="https://medjat.irokosociety.org/ewe/" target="_blank" class="btn btn-outline" style="font-size:0.72rem;" rel="noopener">Browse Records ↗</a></div>
-    </div>
-    <div class="card">
-      <p class="card-tag">Research Library &nbsp;<span style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;background:var(--green-light);color:var(--green-deep);padding:.1em .5em;border-radius:2px;">Live</span></p>
-      <h3>Medjat Library</h3>
-      <p>Cataloged scholarly and reference materials supporting research into Afro-Atlantic sacred knowledge systems. 69+ items in the Zotero-powered IHS Research Library catalog, covering published works, field editions, and reference literature.</p>
-      <div style="margin-top:1.25rem;"><a href="https://medjat.irokosociety.org/library/" target="_blank" class="btn btn-outline" style="font-size:0.72rem;" rel="noopener">Browse Catalog ↗</a></div>
-    </div>
-    <div class="card">
-      <p class="card-tag">Primary Source Collections</p>
-      <h3>Medjat Archives</h3>
-      <p>Archival and field collections governed under the six-tier access system. Sacred texts, libretas, fieldwork recordings, and donor holdings stewarded with community authorization. Access calibrated to the nature of each material.</p>
-      <div style="margin-top:1.25rem;"><a href="https://medjat.irokosociety.org/archives/" target="_blank" class="btn btn-outline" style="font-size:0.72rem;" rel="noopener">Enter Archives ↗</a></div>
-    </div>
-  </div>
-  <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-    <a href="https://medjat.irokosociety.org" target="_blank" class="btn btn-green" rel="noopener">Open Per Medjat ↗</a>
-    <a href="https://ontology.irokosociety.org/" target="_blank" class="btn btn-outline" rel="noopener">Iroko Framework ↗</a>
-  </div>
-</section>
-
-<!-- FIELDWORK -->
-<div class="alt-bg section">
-  <div class="inner">
-    <p class="section-lead">Fieldwork & Scholarship</p>
-    <h2 class="section-title">Grounded in Community Practice</h2>
-    <div class="cards">
       <div class="card">
         <p class="card-tag">Long-term Fieldwork &middot; Since 2002</p>
         <h3>Archival Research &amp; Preservation</h3>
@@ -273,31 +376,43 @@
         <p class="card-tag">Scholarship</p>
         <h3>Presentations & Publications</h3>
         <p>Presented at the Society of American Archivists, KOSANBA, and the Biblioteca Nacional de Cuba. UA Outstanding Graduate Paper Award for "Havana to the Sabine."</p>
+        <a class="more" href="research.html">Research and publications</a>
       </div>
       <div class="card">
         <p class="card-tag">Founding Credentials</p>
         <h3>Practitioner Scholarship</h3>
-        <p>Founded by Délé Fágbèmí Ọ̀., JD, MA (Anthropology), MBA — Babaláwo, Olofista, Oniroko, and Alaaña/Olubata with over 30 years of initiatory experience in the Lucumí tradition.</p>
+        <p>Founded by Délé Fágbèmí Ọ̀., JD, MA (Anthropology), MBA, a Babaláwo, Olofista, Oniroko, and Alaaña/Olubata with over 30 years of initiatory experience in the Lucumí tradition.</p>
+        <a class="more" href="founder.html">About the founder</a>
       </div>
+    </div>
+</section>
+
+<!-- FOUNDATION DAY -->
+<div class="alt-bg section" id="foundation-day">
+  <div class="inner">
+    <p class="section-lead">Annual Observance</p>
+    <h2 class="section-title">Foundation Day: July 14</h2>
+    <p class="prose">Each year on July 14, the Society marks Foundation Day: a private observance followed by a public weekend of scholarship, community gathering, and living practice.</p>
+    <div class="actions">
+      <a class="btn btn-green" href="foundation-day/2026.html">Foundation Day 2026</a>
+      <a class="btn btn-outline" href="foundation-day/2027.html">Plans for 2027</a>
+      <a class="btn btn-outline" href="foundation-day/share-your-tree.html">Share your tree</a>
+      <a class="btn btn-outline" href="iroko-spirituality.html">Iroko Spirituality</a>
     </div>
   </div>
 </div>
 
-<!-- FOUNDATION DAY -->
-<section class="section">
-  <p class="section-lead">Annual Observance</p>
-  <h2 class="section-title">Foundation Day &mdash; July 14</h2>
-  <p style="font-family:var(--font-sans);font-size:.95rem;color:var(--text-muted);max-width:760px;line-height:1.8;margin-bottom:1rem;">
-    Each year on July 14, the Society marks Foundation Day: a private observance followed by a public weekend of scholarship, community gathering, and living practice. In 2026 we enter Year Two.
-  </p>
-  <p style="font-family:var(--font-sans);font-size:.95rem;color:var(--text-muted);max-width:760px;line-height:1.8;margin-bottom:2rem;">
-    On Foundation Day itself, we invite the broader community to make a small pilgrimage, to find a sacred tree in your landscape, stand with it, and leave an offering that feels right. Iroko. La Ceiba. Or any tree that holds meaning for you. Year Two marks the Society's passage from founding to infrastructure: the governed collections platform launched, the Framework deposited, the research program in active development.
-  </p>
-  <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-    <a href="foundation-day/2026.html" class="btn btn-green">Foundation Day 2026</a>
-    <a href="visual-ethnography.html" class="btn btn-outline">Visual Ethnography Archive</a>
+<!-- CONTACT -->
+<section class="band" id="contact">
+  <h2>Reach the Society</h2>
+  <p>Research requests, community notifications, collections in need of care, and questions about the Framework.</p>
+  <div class="actions">
+    <a class="btn btn-solid" href="contact-form.html">Open the contact form</a>
+    <a class="btn" href="contact.html">All contact options</a>
   </div>
+  <p class="mail"><a href="contact.html" class="js-email">Contact the senior curator</a></p>
 </section>
+</main>
 
 <!-- FOOTER -->
 
@@ -341,6 +456,23 @@
 })();
 </script>
 <script src="assets/nav.js"></script>
-<script src="assets/wordmark.js?v=20261011b"></script>
+<script>
+(function () {
+  var gif = document.getElementById('masthead-gif');
+  var still = document.getElementById('masthead-still');
+  var btn = document.querySelector('.wm-toggle');
+  function set(paused) {
+    if (paused) still.getContext('2d').drawImage(gif, 0, 0);
+    gif.hidden = paused;
+    still.hidden = !paused;
+    btn.setAttribute('aria-pressed', paused);
+    btn.setAttribute('aria-label', paused ? 'Play name rotation' : 'Pause name rotation');
+  }
+  btn.addEventListener('click', function () { set(!gif.hidden); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (gif.complete) set(true); else gif.addEventListener('load', function () { set(true); });
+  }
+})();
+</script>
 </body>
 </html>
