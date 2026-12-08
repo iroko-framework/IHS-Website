@@ -1,0 +1,5 @@
+# GitHub Pages settings. These working files stay in the repository
+# but are not served on irokosociety.org.
+exclude:
+  - CLAUDE.md
+  - docs/
