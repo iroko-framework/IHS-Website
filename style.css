@@ -932,3 +932,24 @@ nav ul.open { display: flex; }
   .wordmark .wm-names { font-size: 2.5rem; }
   .wordmark .wm-tail { font-size: 1.25rem; }
 }
+
+/* ── TOP BAR: direct links to Per Medjat and the Framework ── */
+.top-bar a { color: var(--cream); font-weight: 600; margin-left: 1rem; text-decoration: none; white-space: nowrap; }
+.top-bar a.ext::after { content: ' ↗'; font-size: .75em; opacity: .6; }
+.top-bar a:hover { text-decoration: underline; }
+.top-bar a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+@media (max-width: 768px) {
+  .top-bar span { display: none; }
+  .top-bar a { margin: 0 .6rem; }
+}
+
+/* ── MAIN MENU, tablet widths: without this it wraps over itself ── */
+@media (min-width: 769px) and (max-width: 1150px) {
+  nav:has(> .nav-links) { padding: 0 .75rem; }
+  nav > .brand span { font-size: .82rem; white-space: nowrap; }
+  nav > .nav-links { gap: 0; }
+  nav > .nav-links > li > a { font-size: .68rem; letter-spacing: .04em; padding: .4rem; white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 980px) {
+  nav > .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
