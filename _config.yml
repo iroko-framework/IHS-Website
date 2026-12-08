@@ -3,3 +3,4 @@
 exclude:
   - CLAUDE.md
   - docs/
+  - tools/

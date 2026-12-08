@@ -20,6 +20,8 @@ Other directories: `assets/` (38 files: styles, fonts, images, Open Graph cards)
 
 `generate-og.py` builds Open Graph cards. `generate-og okd.py` is a variant copy; confirm which is current before running either.
 
+`tools/build_web_cv.py` rebuilds `assets/Fagbemi-CV-selected.pdf` from `cv.html`. Run `python tools/build_web_cv.py` after editing the CV page, then commit the PDF. It needs Microsoft Word and the vault. `tools/` is excluded from the served site but is public on GitHub, so keep private text out of it.
+
 ---
 
 ## Before committing
