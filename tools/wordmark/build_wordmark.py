@@ -44,6 +44,7 @@ ALT_MAX_RATIO = 0.68    # other names are at most about two-thirds of Iroko
 ALT_TRACK = 0.09        # letter spacing for other names, in em
 LONG_TRACK = 0.04       # tighter spacing for a multi-word name that still overruns
 LABEL_SIZE = 32
+LABEL_LEADING = 36    # baseline-to-baseline distance for a label split with <br>
 
 # Colors.
 BG = (30, 74, 39)
@@ -81,6 +82,8 @@ def read_table():
             fail(f"show must be yes or no, not '{cells[2]}' (row for {name})")
         if not name:
             fail("a row has an empty name")
+        if len(re.split(r"<br\s*/?>", label, flags=re.I)) > 2:
+            fail(f"a label can have at most one <br> (row for {name})")
         if show == "yes":
             rows.append((unicodedata.normalize("NFC", name), unicodedata.normalize("NFC", label)))
     if len(rows) < 2:
@@ -178,9 +181,12 @@ def frame(base, plans, label_font, name, label, is_anchor, alpha):
         draw_tracked(ImageDraw.Draw(target), font, name, NAME_BASELINE, track, fill)
     if label:
         lc = ANCHOR_LABEL if is_anchor else SAGE
+        lines = [part.strip() for part in re.split(r"<br\s*/?>", label, flags=re.I)]
         for target, fill in ((layer, lc), (mask, int(255 * alpha))):
-            ImageDraw.Draw(target).text((CENTER_X, LABEL_BASELINE), label, font=label_font,
-                                        fill=fill, anchor="ms")
+            d = ImageDraw.Draw(target)
+            for k, line in enumerate(lines):
+                d.text((CENTER_X, LABEL_BASELINE + k * LABEL_LEADING), line, font=label_font,
+                       fill=fill, anchor="ms")
     img.paste(layer, (0, 0), mask)
     return img
 
@@ -214,7 +220,7 @@ def main():
 
     rows = read_table()
     bad = missing_glyphs(FONT_NAME, "".join(n for n, _ in rows))
-    bad_l = missing_glyphs(FONT_LABEL, "".join(l for _, l in rows))
+    bad_l = missing_glyphs(FONT_LABEL, "".join(re.sub(r"<br\s*/?>", "", l, flags=re.I) for _, l in rows))
     if bad or bad_l:
         msg = []
         if bad:
