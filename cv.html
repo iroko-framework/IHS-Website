@@ -73,7 +73,8 @@
     .cred-item strong{color:var(--green-deep);font-weight:600}
     /* download bar */
     .cv-download-bar{background:var(--cream-light);border:1px solid var(--cream-dark);border-radius:3px;padding:.75rem 1.25rem;margin-bottom:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
-    .cv-download-bar p{font-family:var(--font-sans);font-size:.82rem;color:var(--text-muted);margin:0}
+    .cv-download-bar p{font-family:var(--font-sans);font-size:.82rem;color:var(--text-muted);line-height:1.3;margin:0}
+    .cv-download-bar p.cv-download-note{font-size:.74rem}
     .page-content .cv-download-btn{font-family:var(--font-sans);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--green-deep);color:var(--cream);border:none;padding:.45rem 1.1rem;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block}
     .page-content .cv-download-btn:hover{background:var(--green-mid);color:var(--cream)}
     /* footer */
@@ -179,7 +180,10 @@
   </p>
 
   <div class="cv-download-bar">
-    <p>A full CV is available upon request.</p>
+    <div class="cv-download-text">
+      <p>Download the selected CV here:</p>
+      <p class="cv-download-note">A full CV is available upon request.</p>
+    </div>
     <a class="cv-download-btn" href="assets/Fagbemi-CV-selected.pdf" download>Download PDF</a>
   </div>
 
