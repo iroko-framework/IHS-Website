@@ -1,0 +1,14 @@
+
+
+# Working files kept local only (not published). Backups: medjat-tools/site-backups
+/CLAUDE.md
+/before-the-boxes-disappear.md
+/docs/
+/generate-og.py
+/generate-og okd.py
+/ihs-site.tar.gz
+/_bash_write_test.txt
+/scripts/
+/tools/
+__pycache__/
+*.pyc
