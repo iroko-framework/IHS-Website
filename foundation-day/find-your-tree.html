@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=share-your-tree.html">
   <link rel="canonical" href="https://irokosociety.org/foundation-day/share-your-tree.html">
   <meta name="description" content="Share Your Tree has moved to a new URL.">
   <title>Share Your Tree — Iroko Historical Society</title>
@@ -20,11 +19,28 @@
   <meta name="twitter:title"       content="Share Your Tree — Iroko Historical Society">
   <meta name="twitter:description" content="On July 14, wherever you are, make a small pilgrimage: find a tree that holds significance in your landscape, stand with it, and share your photograph or note.">
   <meta name="twitter:image"       content="https://irokosociety.org/assets/og-share-your-tree.png">
+  <noscript><meta http-equiv="refresh" content="0; url=share-your-tree.html"></noscript>
+  <!-- Records the visit, then redirects: at once if Analytics is blocked, after one second at most -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var redirected = false;
+    function go() {
+      if (redirected) return;
+      redirected = true;
+      location.replace('share-your-tree.html' + location.search + location.hash);
+    }
+    setTimeout(go, 1000);
+    gtag('js', new Date());
+    gtag('config', 'G-SZP3KZWLS4', {'event_callback': go});
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.onerror = go;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SZP3KZWLS4';
+    document.head.appendChild(tag);
+  </script>
 </head>
 <body>
   <p>The Share Your Tree invitation has moved to <a href="share-your-tree.html">share-your-tree.html</a>.</p>
-  <script>
-    window.location.replace('share-your-tree.html' + window.location.search + window.location.hash);
-  </script>
 </body>
 </html>

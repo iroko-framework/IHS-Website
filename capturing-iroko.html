@@ -2,9 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0;url=visual-ethnography.html">
   <link rel="canonical" href="https://irokosociety.org/visual-ethnography.html">
   <title>Redirecting — Iroko Historical Society</title>
+  <noscript><meta http-equiv="refresh" content="0; url=visual-ethnography.html"></noscript>
+  <!-- Records the visit, then redirects: at once if Analytics is blocked, after one second at most -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var redirected = false;
+    function go() {
+      if (redirected) return;
+      redirected = true;
+      location.replace('visual-ethnography.html' + location.search + location.hash);
+    }
+    setTimeout(go, 1000);
+    gtag('js', new Date());
+    gtag('config', 'G-SZP3KZWLS4', {'event_callback': go});
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.onerror = go;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SZP3KZWLS4';
+    document.head.appendChild(tag);
+  </script>
 </head>
 <body>
   <p>This page has moved. <a href="visual-ethnography.html">Click here if you are not redirected.</a></p>
